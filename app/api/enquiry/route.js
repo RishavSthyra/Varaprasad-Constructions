@@ -1,0 +1,10 @@
+import { handleEnquiry } from "../../../lib/enquiry.mjs";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const POST = handleEnquiry;
+export const GET = handleEnquiry;
+export const HEAD = handleEnquiry;
+export const PUT = handleEnquiry;
+export const PATCH = handleEnquiry;
+export const DELETE = handleEnquiry;
+export const OPTIONS = handleEnquiry;
