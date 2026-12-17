@@ -1034,7 +1034,7 @@
       body: [
         'A home needs to make sense on an ordinary Tuesday: room for everyone, somewhere to take a walk, and space to have friends over. That is a useful way to look at Srivari Meadows, our villa community in Mokila, Hyderabad.',
         'The plan brings together 117 villas across 14 acres, with attention to daylight, ventilation and privacy. Landscaped walking trails and a children’s park extend the space for everyday life beyond the front door.',
-        'The east-facing layout offers 4,254 sq.ft. and the west-facing layout 4,264 sq.ft., each on a 300 sq.yd. plot. Both follow a G+2 configuration. When you visit, take time to compare the plans and picture how your family would use each floor.',
+        'The east-facing layout offers 4,254 sq.ft. and the west-facing layout 4,264 sq.ft., each on a 300 sq.yd. plot. Both follow a G+2 configuration. The East Premium Villa offers 4,800 sq.ft. on a larger 350 sq.yd. plot. When you visit, take time to compare the three plans and picture how your family would use each floor.',
         'Shared spaces include a swimming pool, gym, yoga studio and indoor games. The specifications cover practical details too: UPVC windows with mosquito mesh, anti-skid tiles in utility areas, rainwater harvesting and a sewage treatment plant.',
         'A floor plan is a good starting point; a visit helps you ask better questions. Explore the layouts on the <a href="https://srivarimeadows.in/">Srivari Meadows website</a>, then get in touch with our team to arrange a viewing.'
       ]
