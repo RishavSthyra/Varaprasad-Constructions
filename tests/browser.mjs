@@ -272,6 +272,17 @@ try {
         ready(old, "http://127.0.0.1:3011" + route),
         ready(migrated, "http://127.0.0.1:3010" + route),
       ]);
+      // Apply the approved editorial update to the in-memory reference only.
+      // The original source files remain untouched; layout parity still applies.
+      if (route === "/blog.html") {
+        await old.locator('.blog-card').filter({
+          has: old.locator('a[href="blog/post.html?post=walkthrough-of-latest-completed-project"]'),
+        }).evaluate((card) => {
+          const image = card.querySelector('img');
+          image.src = 'assets/villas_bg.webp';
+          image.alt = 'Srivari Meadows villas at Mokila, Hyderabad';
+        });
+      }
       await Promise.all([normalise(old), normalise(migrated)]);
       const [before, after] = await Promise.all([
         snapshot(old),
@@ -379,6 +390,48 @@ try {
   await page.locator('.projects-filter-tab[data-filter="ongoing"]').click();
   await expect(page.locator('[data-group="ongoing"]')).toBeVisible();
   await expect(page.locator('[data-group="completed"]')).toBeHidden();
+  await ready(page, "http://127.0.0.1:3010/blog/post.html?post=walkthrough-of-latest-completed-project");
+  const filmRequests = [];
+  const trackFilmRequest = (request) => {
+    if (request.url().startsWith('https://cdn.sthyra.com/')) filmRequests.push(request.url());
+  };
+  page.on('request', trackFilmRequest);
+  const filmPlayer = page.locator('#postFilmPlayer');
+  await expect(filmPlayer).toHaveAttribute('preload', 'none');
+  assert.equal(await filmPlayer.evaluate((video) => video.controls && video.playsInline && !video.autoplay), true);
+  const films = ['community%20final.webm', 'east%20facing%20villa.webm', 'west%20facing%20villa.webm', 'model%20villa.webm'];
+  for (let i = 0; i < films.length; i++) {
+    const choice = page.locator('.post-film-choice').nth(i);
+    await choice.focus();
+    await choice.press('Enter');
+    await expect(page.locator('#postFilmDialog')).toBeVisible();
+    await expect(page.locator('.post-film-close')).toBeFocused();
+    await expect(filmPlayer).toHaveAttribute('data-src', 'https://cdn.sthyra.com/Srivari-Meadows/' + films[i]);
+    assert.equal(await filmPlayer.evaluate((video) => video.paused), true);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#postFilmDialog')).toBeHidden();
+    await expect(choice).toBeFocused();
+    await page.waitForFunction(() => !document.documentElement.classList.contains('post-film-is-open'));
+  }
+  assert.deepEqual(filmRequests, [], 'Video data waits for an explicit play action');
+  await page.locator('.post-film-choice').last().click();
+  await expect(page.locator('.post-film-next')).toBeDisabled();
+  await page.locator('.post-film-play').click();
+  // External media is intentionally blocked by the test context. Check recovery UI.
+  await expect(page.locator('.post-film-error')).toBeVisible();
+  await expect(page.locator('.post-film-error a')).toHaveAttribute('href', 'https://cdn.sthyra.com/Srivari-Meadows/model%20villa.webm');
+  await page.locator('.post-film-previous').click();
+  await expect(page.locator('.post-film-error')).toBeHidden();
+  await expect(page.locator('.post-film-play')).toBeVisible();
+  await page.locator('.post-film-close').click();
+  await expect(page.locator('#postFilmDialog')).toBeHidden();
+  await page.waitForFunction(() => {
+    const video = document.querySelector('#postFilmPlayer');
+    return video.paused && !video.getAttribute('src');
+  });
+  page.off('request', trackFilmRequest);
+  await ready(page, 'http://127.0.0.1:3010/blog/post.html?post=understanding-rera');
+  await expect(page.locator('.post-films')).toHaveCount(0);
   await page.goto("http://127.0.0.1:3010/blog/post.html?post=invalid");
   await page.waitForURL("**/blog.html");
   for (const route of [

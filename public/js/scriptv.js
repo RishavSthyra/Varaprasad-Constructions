@@ -1024,11 +1024,19 @@
       title: 'A Walkthrough of Our Latest Completed Project',
       category: 'Projects',
       date: '02 Dec 2025',
-      image: 'assets/nav_bg.jpeg',
+      image: 'assets/villas_bg.webp',
+      videos: [
+        { title: 'The community', detail: 'A look around Srivari Meadows', duration: '0:56', file: 'community%20final.webm', poster: 'community' },
+        { title: 'East-facing villa', detail: 'Explore the east-facing layout', duration: '0:43', file: 'east%20facing%20villa.webm', poster: 'east' },
+        { title: 'West-facing villa', detail: 'Explore the west-facing layout', duration: '0:40', file: 'west%20facing%20villa.webm', poster: 'west' },
+        { title: 'The model villa', detail: 'Take a closer look inside', duration: '0:58', file: 'model%20villa.webm', poster: 'model' }
+      ],
       body: [
-        'Five years of refining our craft is easiest to see in a finished home rather than a brochure, so we spent an afternoon walking through our latest handover, room by room.',
-        'The double-height living space and the way the kitchen opens onto a shaded terrace were the two moments that kept coming up as our favourites -- small design decisions that change how a family actually uses a home.',
-        'It’s the kind of project we’re glad to let speak for itself, and we’d love to show you around in person.'
+        'A home needs to make sense on an ordinary Tuesday: room for everyone, somewhere to take a walk, and space to have friends over. That is a useful way to look at Srivari Meadows, our villa community in Mokila, Hyderabad.',
+        'The plan brings together 117 villas across 14 acres, with attention to daylight, ventilation and privacy. Landscaped walking trails and a children’s park extend the space for everyday life beyond the front door.',
+        'The east-facing layout offers 4,254 sq.ft. and the west-facing layout 4,264 sq.ft., each on a 300 sq.yd. plot. Both follow a G+2 configuration. When you visit, take time to compare the plans and picture how your family would use each floor.',
+        'Shared spaces include a swimming pool, gym, yoga studio and indoor games. The specifications cover practical details too: UPVC windows with mosquito mesh, anti-skid tiles in utility areas, rainwater harvesting and a sewage treatment plant.',
+        'A floor plan is a good starting point; a visit helps you ask better questions. Explore the layouts on the <a href="https://srivarimeadows.in/">Srivari Meadows website</a>, then get in touch with our team to arrange a viewing.'
       ]
     },
     'questions-before-buying-first-villa': {
@@ -1089,6 +1097,141 @@
       }
       if (bodyEl) {
         bodyEl.innerHTML = post.body.map((paragraph) => `<p>${paragraph}</p>`).join('');
+        if (post.videos) {
+          const videoUrl = (film) => 'https://cdn.sthyra.com/Srivari-Meadows/' + film.file;
+          const posterUrl = (film) => '/assets/srivari-video-posters/' + film.poster + '.webp';
+          const firstFilm = post.videos[0];
+          const gallery = document.createElement('section');
+          gallery.className = 'post-films';
+          gallery.setAttribute('aria-labelledby', 'postFilmsTitle');
+          gallery.innerHTML = `
+            <header class="post-films-heading">
+              <div>
+                <span class="post-films-eyebrow">The walkthroughs</span>
+                <h3 id="postFilmsTitle">Srivari Meadows</h3>
+              </div>
+              <span class="post-films-count">Four short films</span>
+            </header>
+            <div class="post-films-list" role="group" aria-label="Choose a walkthrough">
+              ${post.videos.map((film, index) => `
+                <button class="post-film-choice" type="button" aria-haspopup="dialog" aria-controls="postFilmDialog" aria-label="Watch ${film.title}" data-film="${index}">
+                  <span class="post-film-still">
+                    <img src="${posterUrl(film)}" alt="" width="640" height="1138" loading="lazy" />
+                    <span class="post-film-watch" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg>
+                      <span>Watch film</span>
+                    </span>
+                    <span class="post-film-length">${film.duration}</span>
+                  </span>
+                  <span class="post-film-label">
+                    <span class="post-film-number">0${index + 1}</span>
+                    <span class="post-film-choice-title">${film.title}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                </button>`).join('')}
+            </div>
+            <dialog class="post-film-dialog" id="postFilmDialog" aria-labelledby="postFilmTitle" data-lenis-prevent>
+              <header class="post-film-dialog-header">
+                <h4 id="postFilmTitle">${firstFilm.title}</h4>
+                <button class="post-film-close" type="button" aria-label="Close video" autofocus>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+              </header>
+              <figure class="post-film-feature">
+                <div class="post-film-screen">
+                  <video id="postFilmPlayer" controls playsinline preload="none"
+                    width="1440" height="2560" poster="${posterUrl(firstFilm)}"
+                    data-src="${videoUrl(firstFilm)}" aria-label="${firstFilm.title} — Srivari Meadows walkthrough">
+                    Your browser does not support this video player.
+                  </video>
+                  <button class="post-film-play" type="button" aria-label="Play ${firstFilm.title}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+                <p class="post-film-error" hidden role="status">This video couldn’t play here.
+                  <a href="${videoUrl(firstFilm)}" target="_blank" rel="noopener">Open the video</a>
+                </p>
+              </figure>
+              <nav class="post-film-navigation" aria-label="Browse films">
+                <button class="post-film-previous" type="button" aria-label="Previous film">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+                <span class="post-film-current" aria-live="polite">01 / 04</span>
+                <button class="post-film-next" type="button" aria-label="Next film">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+              </nav>
+            </dialog>`;
+          bodyEl.after(gallery);
+
+          const player = gallery.querySelector('video');
+          const playButton = gallery.querySelector('.post-film-play');
+          const errorMessage = gallery.querySelector('.post-film-error');
+          const choices = [...gallery.querySelectorAll('.post-film-choice')];
+          const dialog = gallery.querySelector('dialog');
+          let selectedFilm = 0;
+          let returnFocus;
+          let resumeScroll = false;
+
+          const showVideoError = () => {
+            errorMessage.hidden = false;
+            playButton.hidden = true;
+          };
+          playButton.addEventListener('click', () => {
+            // Native controls remain available for seeking, sound and fullscreen.
+            if (!player.getAttribute('src')) player.src = player.dataset.src;
+            player.play().catch((error) => {
+              if (error.name !== 'AbortError') showVideoError();
+            });
+          });
+          player.addEventListener('play', () => { playButton.hidden = true; });
+          player.addEventListener('ended', () => { playButton.hidden = false; });
+          player.addEventListener('error', showVideoError);
+          const selectFilm = (index) => {
+              selectedFilm = index;
+              const film = post.videos[index];
+              player.pause();
+              player.poster = posterUrl(film);
+              player.removeAttribute('src');
+              player.dataset.src = videoUrl(film);
+              player.setAttribute('aria-label', film.title + ' — Srivari Meadows walkthrough');
+              player.load();
+              playButton.hidden = false;
+              playButton.setAttribute('aria-label', 'Play ' + film.title);
+              errorMessage.hidden = true;
+              errorMessage.querySelector('a').href = videoUrl(film);
+              gallery.querySelector('#postFilmTitle').textContent = film.title;
+              gallery.querySelector('.post-film-current').textContent = `0${index + 1} / 04`;
+              gallery.querySelector('.post-film-previous').disabled = index === 0;
+              gallery.querySelector('.post-film-next').disabled = index === post.videos.length - 1;
+          };
+          choices.forEach((choice, index) => {
+            choice.addEventListener('click', () => {
+              selectFilm(index);
+              returnFocus = choice;
+              resumeScroll = !!window.vpLenis && !window.vpLenis.isStopped;
+              window.vpLenis?.stop();
+              document.documentElement.classList.add('post-film-is-open');
+              dialog.showModal();
+            });
+          });
+          gallery.querySelector('.post-film-previous').addEventListener('click', () => selectFilm(Math.max(0, selectedFilm - 1)));
+          gallery.querySelector('.post-film-next').addEventListener('click', () => selectFilm(Math.min(post.videos.length - 1, selectedFilm + 1)));
+          gallery.querySelector('.post-film-close').addEventListener('click', () => dialog.close());
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const bounds = dialog.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+          });
+          dialog.addEventListener('close', () => {
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+            document.documentElement.classList.remove('post-film-is-open');
+            if (resumeScroll) window.vpLenis?.start();
+            returnFocus?.focus({ preventScroll: true });
+          });
+        }
       }
     } else {
       // No/unrecognised ?post= -- rather than an empty article, send the

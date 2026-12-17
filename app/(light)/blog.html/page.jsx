@@ -375,8 +375,8 @@ export default function Page() {
               >
                 {"\n            "}
                 <img
-                  src={"assets/nav_bg.jpeg"}
-                  alt={"A finished Vara Prasad residence"}
+                  src={"assets/villas_bg.webp"}
+                  alt={"Srivari Meadows villas at Mokila, Hyderabad"}
                   loading={"lazy"}
                 />
                 {"\n          "}
